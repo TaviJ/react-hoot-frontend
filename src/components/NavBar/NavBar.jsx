@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 import { useContext } from 'react'
 import { Link } from 'react-router'
 import { UserContext } from '../../contexts/UserContext'
@@ -5,16 +6,18 @@ const NavBar = () => {
     const { user } = useContext(UserContext)
     const handleSignOut = () => {
         localStorage.removeItem('token')
-        // eslint-disable-next-line no-undef
         setUser(null)
     }
     return (
         <nav>
             {user ? (
                 <ul>
-                    <li>Welcome, {user.username}</li>
+                
                     <li>
-                        <Link to='/'>Dashboard</Link>
+                        <Link to='/'>HOME</Link>
+                    </li>
+                    <li>
+                        <Link to='/hoots'>HOOTS</Link>
                     </li>
                     <li>
                         <Link to='/' onClick={handleSignOut}>
@@ -25,7 +28,7 @@ const NavBar = () => {
             ) : (
                 <ul>
                     <li>
-                        <Link to='/'>Home</Link>
+                        <Link to='/'>HOME</Link>
                     </li>
                     <li>
                         <Link to='/sign-up'>Sign Up</Link>
